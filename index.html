@@ -1,22 +1,23 @@
 <style>
   :root {
-    /* light theme (default) */
-    --bg:        #eef1f2;
-    --bg-2:      #f7f9f9;
+    /* light theme (default) — violet-biased neutrals */
+    --bg:        #f3f1fb;
+    --bg-2:      #faf9ff;
     --panel:     #ffffff;
-    --panel-2:   #f2f5f5;
-    --line:      #dde3e5;
-    --line-2:    #c8d1d3;
-    --text:      #0d1317;
-    --muted:     #4f5a62;
-    --dim:       #838f97;
-    --accent:    #0c8f7b;
-    --accent-2:  #0a6f60;
-    --accent-ink:#eafffb;
-    --accent-soft: rgba(12,143,123,0.10);
-    --term-bg:   #0c1014;
-    --term-line: #1b232b;
-    --term-text: #cfe9e2;
+    --panel-2:   #f5f2fd;
+    --line:      #e7e2f3;
+    --line-2:    #d6cdec;
+    --text:      #16111f;
+    --muted:     #58516a;
+    --dim:       #8b839c;
+    --accent:    #6d28d9;   /* text/label accent — 6.4:1 on light */
+    --accent-2:  #5b21b6;
+    --accent-soft: rgba(124,58,237,0.10);
+    --fill:      #7c3aed;   /* solid button fill */
+    --fill-ink:  #ffffff;   /* text on fill — 5.7:1 */
+    --term-bg:   #0d0a16;
+    --term-line: #221b33;
+    --term-text: #d9d2f0;
 
     --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, Helvetica, Arial, sans-serif;
@@ -25,36 +26,39 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg:        #0a0d11;
-      --bg-2:      #0d1116;
-      --panel:     #11161c;
-      --panel-2:   #141a21;
-      --line:      #1c232c;
-      --line-2:    #2a333e;
-      --text:      #eef3f5;
-      --muted:     #9aa6b0;
-      --dim:       #5f6b75;
-      --accent:    #3ad6b4;
-      --accent-2:  #5fe6ca;
-      --accent-ink:#04130f;
-      --accent-soft: rgba(58,214,180,0.12);
-      --term-bg:   #070a0d;
-      --term-line: #161d24;
-      --term-text: #cfe9e2;
+      --bg:        #0b0a12;
+      --bg-2:      #0f0d18;
+      --panel:     #14121d;
+      --panel-2:   #191625;
+      --line:      #241f33;
+      --line-2:    #362f4b;
+      --text:      #f2f0f8;
+      --muted:     #a49db6;
+      --dim:       #6b6480;
+      --accent:    #b8a6fc;   /* light violet text/label — 9:1 on dark */
+      --accent-2:  #cebefe;
+      --accent-soft: rgba(139,92,246,0.16);
+      --fill:      #7c3aed;   /* solid button fill */
+      --fill-ink:  #ffffff;   /* white on fill — 5.7:1 */
+      --term-bg:   #08060f;
+      --term-line: #1c1730;
+      --term-text: #d9d2f0;
     }
   }
   /* explicit toggle wins over OS preference, both directions */
   :root[data-theme="light"] {
-    --bg:#eef1f2; --bg-2:#f7f9f9; --panel:#ffffff; --panel-2:#f2f5f5;
-    --line:#dde3e5; --line-2:#c8d1d3; --text:#0d1317; --muted:#4f5a62; --dim:#838f97;
-    --accent:#0c8f7b; --accent-2:#0a6f60; --accent-ink:#eafffb; --accent-soft:rgba(12,143,123,0.10);
-    --term-bg:#0c1014; --term-line:#1b232b; --term-text:#cfe9e2;
+    --bg:#f3f1fb; --bg-2:#faf9ff; --panel:#ffffff; --panel-2:#f5f2fd;
+    --line:#e7e2f3; --line-2:#d6cdec; --text:#16111f; --muted:#58516a; --dim:#8b839c;
+    --accent:#6d28d9; --accent-2:#5b21b6; --accent-soft:rgba(124,58,237,0.10);
+    --fill:#7c3aed; --fill-ink:#ffffff;
+    --term-bg:#0d0a16; --term-line:#221b33; --term-text:#d9d2f0;
   }
   :root[data-theme="dark"] {
-    --bg:#0a0d11; --bg-2:#0d1116; --panel:#11161c; --panel-2:#141a21;
-    --line:#1c232c; --line-2:#2a333e; --text:#eef3f5; --muted:#9aa6b0; --dim:#5f6b75;
-    --accent:#3ad6b4; --accent-2:#5fe6ca; --accent-ink:#04130f; --accent-soft:rgba(58,214,180,0.12);
-    --term-bg:#070a0d; --term-line:#161d24; --term-text:#cfe9e2;
+    --bg:#0b0a12; --bg-2:#0f0d18; --panel:#14121d; --panel-2:#191625;
+    --line:#241f33; --line-2:#362f4b; --text:#f2f0f8; --muted:#a49db6; --dim:#6b6480;
+    --accent:#b8a6fc; --accent-2:#cebefe; --accent-soft:rgba(139,92,246,0.16);
+    --fill:#7c3aed; --fill-ink:#ffffff;
+    --term-bg:#08060f; --term-line:#1c1730; --term-text:#d9d2f0;
   }
 
   * { box-sizing: border-box; }
@@ -136,8 +140,8 @@
     display: inline-flex; align-items: center; gap: 8px;
     transition: transform .16s, box-shadow .16s, border-color .16s, color .16s, background .16s;
   }
-  a.btn.primary { background: var(--accent); color: var(--accent-ink); }
-  a.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px var(--accent-soft); }
+  a.btn.primary { background: var(--fill); color: var(--fill-ink); }
+  a.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px var(--accent-soft); }
   a.btn.ghost { border: 1px solid var(--line-2); color: var(--text); }
   a.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
 
