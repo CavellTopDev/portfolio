@@ -134,16 +134,41 @@
   .lede strong { color: var(--text); font-weight: 600; }
 
   .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-  a.btn {
+  a.btn, button.btn {
     font-family: var(--mono); font-size: 13px; text-decoration: none; font-weight: 500;
     padding: 13px 22px; border-radius: 9px;
     display: inline-flex; align-items: center; gap: 8px;
     transition: transform .16s, box-shadow .16s, border-color .16s, color .16s, background .16s;
   }
-  a.btn.primary { background: var(--fill); color: var(--fill-ink); }
-  a.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px var(--accent-soft); }
+  button.btn { border: 0; cursor: pointer; font-family: var(--mono); }
+  a.btn.primary, button.btn.primary { background: var(--fill); color: var(--fill-ink); }
+  a.btn.primary:hover, button.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px var(--accent-soft); }
   a.btn.ghost { border: 1px solid var(--line-2); color: var(--text); }
   a.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- ENQUIRY FORM ---------- */
+  .enq { display: grid; gap: 12px; margin-top: 22px; text-align: left; }
+  .enq label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px;
+  }
+  .enq input, .enq textarea {
+    width: 100%; box-sizing: border-box;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--line-2); border-radius: 9px;
+    padding: 12px 14px; font: inherit; font-size: 15px;
+    transition: border-color .16s, box-shadow .16s;
+  }
+  .enq input:focus, .enq textarea:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .enq textarea { min-height: 120px; resize: vertical; }
+  .enq-row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px) { .enq-row { grid-template-columns: 1fr; } }
+  .enq-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+  .enq-note { font-size: 13px; color: var(--dim); margin: 0; }
+  .enq-note a { color: var(--accent); }
 
   /* ---------- TERMINAL CARD (the signature moment) ---------- */
   .term {
@@ -445,10 +470,50 @@
         <strong>straight, no-pressure read</strong> on how I'd approach it — and what a first,
         fixed-scope engagement would look like.
       </p>
-      <div class="cta-actions">
-        <a class="btn primary" href="mailto:cavelltheleaddev@gmail.com?subject=Project%20enquiry&body=Hi%20Cavell%2C%0A%0AWhat%20I'm%20building%3A%0A%0AWhere%20it's%20stuck%3A%0A%0AWhat%20I'm%20hoping%20to%20ship%3A%0A%0A">Email your enquiry →</a>
-        <a class="btn ghost" href="#work">See the work first</a>
-      </div>
+      <!--
+        Native form POST, cross-origin, no JavaScript. Two consequences worth
+        knowing before editing this:
+
+        1. `handle` MUST match a real bio profile on the receiving account. The
+           endpoint is deliberately neutral about unknown handles (so it cannot
+           be used to enumerate them), which means a TYPO HERE LOSES EVERY
+           ENQUIRY SILENTLY — same thank-you page, nothing stored. Send one
+           test enquiry and confirm it appears in /leads before trusting it.
+        2. Submitting navigates the visitor to the receiving domain's
+           thank-you page. That is the price of working without JS; the mailto
+           below stays as the no-form route for anyone who prefers it.
+      -->
+      <form class="enq" method="post"
+            action="https://ecommerce-analytics.cavelltopdev.deno.net/api/bio/lead">
+        <!-- Must match a real bio_profiles.handle. This is "adpro" because
+             that is the handle the receiving tenant actually has — it is never
+             shown to the visitor, it only resolves which account the enquiry
+             lands in. Changing it to something that does not exist loses every
+             enquiry with no error anywhere. -->
+        <input type="hidden" name="handle" value="adpro">
+        <div class="enq-row">
+          <div>
+            <label for="enq-name">Your name</label>
+            <input id="enq-name" name="meta_name" type="text" autocomplete="name">
+          </div>
+          <div>
+            <label for="enq-email">Email</label>
+            <input id="enq-email" name="email" type="email" required autocomplete="email">
+          </div>
+        </div>
+        <div>
+          <label for="enq-note">What you're building, and where it's stuck</label>
+          <textarea id="enq-note" name="meta_note"
+                    placeholder="The product, the deadline, and the bit that isn't moving."></textarea>
+        </div>
+        <div class="enq-actions">
+          <button class="btn primary" type="submit">Send enquiry →</button>
+          <a class="btn ghost" href="#work">See the work first</a>
+        </div>
+        <p class="enq-note">
+          Prefer email? <a href="mailto:cavelltheleaddev@gmail.com?subject=Project%20enquiry&body=Hi%20Cavell%2C%0A%0AWhat%20I'm%20building%3A%0A%0AWhere%20it's%20stuck%3A%0A%0AWhat%20I'm%20hoping%20to%20ship%3A%0A%0A">cavelltheleaddev@gmail.com</a>.
+        </p>
+      </form>
     </div>
   </section>
 
